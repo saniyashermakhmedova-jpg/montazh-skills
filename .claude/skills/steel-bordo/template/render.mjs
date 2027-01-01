@@ -1,3 +1,4 @@
+// node render.mjs mix            -> только новый звук на готовые кадры
 // node render.mjs stills 1 4.5     -> frames/still_*.jpg
 // node render.mjs full [секунд]    -> out/video.mp4 (кадры рисуют несколько Chrome сразу)
 import puppeteer from 'puppeteer-core';import fs from 'fs';import os from 'os';import path from 'path';import{execFileSync}from'child_process';
@@ -6,8 +7,8 @@ const open=async()=>{const b=await puppeteer.launch({headless:true,executablePat
 const shot=async(p,t,f)=>{await p.evaluate(t=>render(t),t);await p.screenshot({path:f,type:'jpeg',quality:93})};
 const first=await open(),{DUR,SFX,FPS}=await first.p.evaluate(()=>({DUR:PLAN.dur,SFX:window.SFX,FPS:PLAN.fps||30}));
 if(mode==='stills'){for(const t of args)await shot(first.p,+t,`frames/still_${t}.jpg`);await first.b.close()}
-else{const dur=args[0]?+args[0]:DUR,n=Math.round(dur*FPS);for(const f of fs.readdirSync('frames'))if(/^f\d/.test(f))fs.rmSync('frames/'+f);
- const N=Math.max(1,Math.min(4,os.cpus().length)),ws=[first];while(ws.length<N)ws.push(await open());let i=0,t0=Date.now();
+else{const dur=args[0]?+args[0]:DUR,n=Math.round(dur*FPS);if(mode!=='mix'){for(const f of fs.readdirSync('frames'))if(/^f\d/.test(f))fs.rmSync('frames/'+f)}
+ const N=mode==='mix'?1:Math.max(1,Math.min(4,os.cpus().length)),ws=[first];while(ws.length<N)ws.push(await open());let i=mode==='mix'?n:0,t0=Date.now();
  await Promise.all(ws.map(async w=>{while(i<n){const k=i++;await shot(w.p,k/FPS,`frames/f${String(k).padStart(5,0)}.jpg`);if(k%150===0)console.log(`кадры ${k}/${n}`)}await w.b.close()}));
  console.log(`кадры готовы за ${((Date.now()-t0)/1000)|0} с`);
  const inA=[],fl=[],mx=[];let k=1;const v=['voice.wav','voice.m4a','voice.mp3'].map(f=>'media/'+f).find(f=>fs.existsSync(f));
