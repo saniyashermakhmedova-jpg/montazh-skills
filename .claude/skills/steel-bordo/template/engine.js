@@ -74,7 +74,7 @@ window.render=async t=>{
  $('st').className=sc.layout==='insert'&&sc.bg==='cream'?'cream':'';
  const p=cl(t/P.dur)*100;$('prog').innerHTML=`<b style="width:${p}%"></b><s style="left:${p}%"></s>`;
  $('badge').innerHTML=P.badge?`<span>${P.badge}</span>`:'';
- $('acc').innerHTML=P.account?`<span style="opacity:${ss((t-.3)/.4)}">${P.account.logo?`<img src="${P.account.logo}">`:''}${P.account.name}</span>`:'';
+ $('acc').innerHTML=P.account?`<span class="${P.account.clear?'clear':''}" style="opacity:${ss((t-.3)/.4)}">${P.account.logo?`<img src="${P.account.logo}">`:''}${P.account.name}</span>`:'';
  const T=P.timer,on=T&&t>=T.at&&t<(T.out??1e9);$('timer').style.display=on?'block':'none';
  if(on){const v=Math.max(0,(T.from??86400)-Math.floor(t-T.at)),f=x=>String(x).padStart(2,0);$('timer').innerHTML=`<u style="opacity:${(t%1)<.5?1:.35}"></u>${f(v/3600|0)}:${f((v/60|0)%60)}:${f(v%60)}`}
  await Promise.all([...document.querySelectorAll('#ui img,#head img,#insert img,#acc img')].map(x=>x.decode().catch(()=>{})))};
