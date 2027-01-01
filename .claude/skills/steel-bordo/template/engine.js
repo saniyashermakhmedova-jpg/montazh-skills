@@ -27,7 +27,7 @@ function subs(t,sc){const s=P.subs.find(s=>t>=s.s&&t<s.e);if(!s)return'';const L
 function head(sc,t){ // kicker + капс + курсив
  const b=sc.layout==='board',e=sc.e,k=sc.kicker,h=sc.title,i=sc.script;let r='';
  if(k)r+=`<div class="cx kick" style="top:${k.y??(B?332:236)}px;${vis(t,k.at,e,8)}">${k.icon?`<img src="${k.icon}" style="height:60px;vertical-align:-16px;border-radius:14px;margin-right:18px">`:''}${k.t}</div>`;
- if(h)r+=`<div class="cx" style="top:${h.y??(b?264:(B?400:265))}px;${vis(t,h.at,e)}">${cap(h.t,h.size||(b?100:B?188:162),b?920:B?640:740)}</div>`;
+ for(const h of[].concat(sc.title||[]))r+=`<div class="cx" style="top:${h.y??(b?264:(B?400:265))}px;${vis(t,h.at,e)}">${cap(h.t,h.size||(b?100:B?188:162),b?920:B?640:740)}</div>`;
  if(i)r+=`<div class="cx ital" style="top:${i.y??(b?402:520)}px;${vis(t,i.at,e,8)}">${i.t}</div>`;return r}
 function insert(sc,t){ // цветная вставка на весь экран (без спикера)
  const k=sc.bg==='cream'?['#f2ebdd','#450d20']:[sc.bg&&sc.bg!=='bordo'?sc.bg:'#450d20','#f6efe2'],y=1920*(1-out((t-sc.s)/.45))-1920*Math.pow(cl((t-sc.e+.3)/.3),3);
@@ -56,9 +56,10 @@ window.render=async t=>{
  $('st').className=sc.layout==='insert'&&sc.bg==='cream'?'cream':'';
  const p=cl(t/P.dur)*100;$('prog').innerHTML=`<b style="width:${p}%"></b><s style="left:${p}%"></s>`;
  $('badge').innerHTML=P.badge?`<span>${P.badge}</span>`:'';
+ $('acc').innerHTML=P.account?`<span style="opacity:${ss((t-.3)/.4)}">${P.account.logo?`<img src="${P.account.logo}">`:''}${P.account.name}</span>`:'';
  const T=P.timer,on=T&&t>=T.at&&t<(T.out??1e9);$('timer').style.display=on?'block':'none';
  if(on){const v=Math.max(0,(T.from??86400)-Math.floor(t-T.at)),f=x=>String(x).padStart(2,0);$('timer').innerHTML=`<u style="opacity:${(t%1)<.5?1:.35}"></u>${f(v/3600|0)}:${f((v/60|0)%60)}:${f(v%60)}`}
- await Promise.all([...document.querySelectorAll('#ui img,#head img,#insert img')].map(x=>x.decode().catch(()=>{})))};
+ await Promise.all([...document.querySelectorAll('#ui img,#head img,#insert img,#acc img')].map(x=>x.decode().catch(()=>{})))};
 window.READY=Promise.all(['1000 99px Flex','600 40px Int','italic 60px Corm'].map(f=>document.fonts.load(f,'AЖҚӘ₸'))).then(()=>document.fonts.ready);
 // звуки: тихо, по одному на смену сцены и на карточку; свои — в PLAN.sfx [[t,имя,громкость]]
-window.SFX=[...(P.sfx||[])];if(P.autosfx!==false)P.scenes.forEach((s,i)=>{if(i)SFX.push([s.s,s.layout==='insert'?'whoosh':'cin'+(i%3+1),.16]);if(s.title)SFX.push([s.title.at,'thud',.14]);if(s.big)SFX.push([s.big.at,'thud',.2]);for(const c of s.cards||[]){SFX.push([c.at,'pop',.1]);for(const r of c.items||[])if(r.at>c.at)SFX.push([r.at,'tick',.1])}});
+window.SFX=[...(P.sfx||[])];if(P.autosfx!==false)P.scenes.forEach((s,i)=>{if(i)SFX.push([s.s,s.layout==='insert'?'whoosh':'cin'+(i%3+1),.16]);for(const h of[].concat(s.title||[]))SFX.push([h.at,'thud',.14]);if(s.big)SFX.push([s.big.at,'thud',.2]);for(const c of s.cards||[]){SFX.push([c.at,'pop',.1]);for(const r of c.items||[])if(r.at>c.at)SFX.push([r.at,'tick',.1])}});
