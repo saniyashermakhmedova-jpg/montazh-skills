@@ -28,6 +28,8 @@ description: Монтирует вертикальный рилс 9:16 с гов
 - `broll` — `src` картинка или папка кадров `00001.jpg…` + `n`.
 - `insert` — цветной экран: `bg:'bordo'|'cream'|'#hex'`, `icon`, `top:[[слово,t]]`, `big:{t,at}`, `note:{t,at}`.
 
+- `motion` — анимация без спикера на всю сцену: `art:'heart'|'week'(cutAt)|'mosque'|'ring'(fill,fillDur)`, `ay`, `title` (можно массив). Для досланного аудио: `gap:{at,len}` — на это время видео стоит, дальше идёт с того же места.
+
 Карточки (`slot` 1 верх / 2 низ / 'full'; `tag`, `at`):
 `list` (items t,v,at) · `prices` (items t,v,at) · `count` (from,to,pre,post,clock,dur,bar,note) · `chart` · `img` (src) · `icons` (items src,t,at) · `text` (t) · `checks` (bordo: items t,at) · `cal` (first — день недели 1-го числа 0=Пн, days, mark, markAt) · `price` (top,t,pill) · `input` (t,sendAt — печать в Директ).
 
