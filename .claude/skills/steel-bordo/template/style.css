@@ -17,12 +17,12 @@ body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Int,
 .bordo #bg{background:radial-gradient(520px 620px at 100% 62%,#4a0c22 0,transparent 100%),radial-gradient(420px 700px at 0 42%,#3d0a1c 0,transparent 100%),linear-gradient(#12050a,#1a060d 60%,#050203)}
 .spk{overflow:hidden}.spk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #spk.card{box-shadow:0 24px 60px #0009}#rim{border:2px solid #ffffff4d;pointer-events:none}.bordo #rim{border-color:#d9b9a04d}
-#shade{inset:0;background:linear-gradient(transparent 52%,#0009 78%,#000d)}
+#shade{inset:0;background:linear-gradient(#000a,transparent 36%),linear-gradient(transparent 52%,#0009 78%,#000d)}
 #insert{left:0;width:1080px;height:1920px}
 .cx{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap}
 .kick{font-weight:600;font-size:27px;letter-spacing:.24em;text-transform:uppercase;color:#f2f2f4;text-shadow:0 2px 14px #0009}
 .bordo .kick{letter-spacing:0;text-transform:none;font-size:44px}
-.cap{font-family:Flex;font-weight:820;font-stretch:25%;font-variation-settings:"YOPQ" 62,"opsz" 144;text-transform:uppercase;line-height:1;letter-spacing:-.005em;transform:scaleY(1.5);transform-origin:50% 0;margin-bottom:.5em}
+.cap{font-family:Flex;font-weight:820;font-stretch:25%;font-variation-settings:"YOPQ" 62,"opsz" 144;text-transform:uppercase;line-height:1;letter-spacing:-.005em;transform:scaleY(1.5);transform-origin:50% .22em;padding:.22em .05em .1em;margin:-.22em 0 .4em}
 .steel .cap{background:linear-gradient(#fff 12%,#e6e7ea 38%,#9a9ca2 58%,#d5d7db 88%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 6px 14px #000a)}
 .bordo .cap{color:#f6efe2;filter:drop-shadow(0 6px 14px #0007)}
 .ital{font-family:Corm;font-style:italic;font-size:60px;color:#f1f1f3}
@@ -32,7 +32,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Int,
 .tag{position:absolute;left:17px;top:13px;background:#161618;border-radius:8px;padding:7px 12px;font-size:17px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;z-index:3}
 .row{display:flex;align-items:center;font-size:25px;font-weight:600;white-space:nowrap}.row i{font-style:normal;margin-left:auto;color:#8fc6ff;font:700 19px DejaVu Sans Mono,monospace}
 .row svg{width:22px;margin-right:12px;flex:none}
-.pr small{display:block;font-size:16px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#d5d5d8}.pr .cap{transform-origin:0 0;margin-top:-4px}
+.pr small{display:block;font-size:16px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#d5d5d8}.pr .cap{transform-origin:0 .22em;padding-left:0}
 .mid{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column}
 .bar{position:absolute;height:8px;border-radius:4px;background:#ffffff26}.bar b{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#3f86e0,#b9dcff)}
 .pan>img{width:100%;height:100%;object-fit:cover}
@@ -40,7 +40,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Int,
 .chk u{width:36px;height:36px;border-radius:50%;border:3px solid #ffffff80;display:flex;align-items:center;justify-content:center;flex:none}.chk svg{width:22px}
 .sub{position:absolute;left:0;width:1080px;text-align:center;text-shadow:0 2px 14px #000b}
 .sub .l{white-space:nowrap;font-weight:700;font-size:45px;line-height:58px;letter-spacing:-.01em}.sub .w{display:inline-block;margin:0 .13em}
-.sub .hl{color:#8cc8ff}.bordo .sub .hl{color:#f6c9a8}.sub .l.cap{line-height:1;text-shadow:none;margin-top:-4px;margin-bottom:.56em}
+.sub .hl{color:#8cc8ff}.bordo .sub .hl{color:#f6c9a8}.sub .l.cap{line-height:1;text-shadow:none;margin:-.24em 0 .46em}
 #prog{left:193px;top:1533px;width:694px;height:5px;border-radius:3px;background:#ffffff40}#prog b{position:absolute;left:0;top:0;height:5px;border-radius:3px;background:linear-gradient(90deg,#3f86e0,#cfe6ff)}#prog s{position:absolute;top:-4px;width:13px;height:13px;margin-left:-6px;border-radius:50%;background:#fff;box-shadow:0 0 12px #9cf}
 .bordo #prog b{background:#fff}.bordo #prog s{display:none}.cream #prog{background:#450d2040}.cream #prog b{background:#450d20}
 #badge{left:0;width:1080px;top:240px;text-align:center}#badge span{display:inline-block;background:#450d20;border:2px solid #ffffff45;border-radius:30px;padding:11px 28px;font-size:28px;font-weight:500}
